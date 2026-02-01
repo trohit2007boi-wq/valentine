@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>yayayay 🥰</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- Floating background hearts -->
+<div class="hearts"></div>
+
+<div class="center">
+    <div class="card">
+        <h1 class="typing">my puchu kutty said yess<3</h1>
+        <p>You made me the happiest person today my baby 🤍.</p>
+    </div>
+</div>
+
+<!-- Heart cursor -->
+<div class="cursor-heart"></div>
+
+<!-- Cursor follow -->
+<script>
+document.addEventListener("mousemove", function(e){
+    let heart = document.querySelector(".cursor-heart");
+    heart.style.left = e.pageX + "px";
+    heart.style.top = e.pageY + "px";
+});
+</script>
+
+<!-- Confetti when page loads -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+<script>
+setTimeout(() => {
+    confetti({
+        particleCount: 200,
+        spread: 150,
+        origin: { y: 0.8 }
+    });
+}, 200);
+</script>
+
+</body>
+</html>

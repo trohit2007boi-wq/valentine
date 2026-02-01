@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>will you be my valentine?</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="hearts"></div>
+
+<div class="center">
+    <div class="card">
+
+        <!-- TYPING TEXT ONLY -->
+        <h1 class="typing">Will you be my Valentine?</h1>
+
+        <div class="buttons">
+            <a href="/yes" class="btn yes bounce" id="yesBtn">Yes 💗</a>
+            <a class="btn no" id="noBtn">No 😔</a>
+        </div>
+    </div>
+</div>
+
+<!-- HEART CURSOR -->
+<div class="cursor-heart"></div>
+
+<!-- CONFETTI ON YES -->
+<script>
+document.getElementById("yesBtn").addEventListener("click", function () {
+    confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.8 }
+    });
+});
+</script>
+
+<!-- NO BUTTON RUN AWAY + SOUND -->
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const sound = new Audio('/static/cute.mp3');
+
+    noBtn.addEventListener("mouseover", function () {
+        sound.play();
+        const x = Math.random() * window.innerWidth * 0.7;
+        const y = Math.random() * window.innerHeight * 0.7;
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+</script>
+
+<!-- TYPING EFFECT -->
+<script>
+const text = document.querySelector(".typing");
+const content = text.innerHTML;
+text.innerHTML = "";
+
+let i = 0;
+function typingEffect() {
+    if (i < content.length) {
+        text.innerHTML += content.charAt(i);
+        i++;
+        setTimeout(typingEffect, 50);
+    }
+}
+typingEffect();
+</script>
+
+<!-- HEART CURSOR JS -->
+<script>
+document.addEventListener("mousemove", function(e){
+    let heart = document.querySelector(".cursor-heart");
+    heart.style.left = e.pageX + "px";
+    heart.style.top = e.pageY + "px";
+});
+</script>
+
+<!-- CONFETTI SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+/* ---------------- GLOBAL ---------------- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #e3f3ff);
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Center everything */
+.center {
+    margin-top: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------------- TYPING TEXT ---------------- */
+.typing {
+    color: #6b567a;
+    font-size: 38px;
+    margin-bottom: 15px;
+    white-space: nowrap;        /* keeps it on ONE LINE for PC */
+    overflow: hidden;
+    width: fit-content;
+    margin: 0 auto 15px auto;
+    border-right: 3px solid #ff7bbf;
+    padding-right: 6px;
+    animation: fadeIn 1.2s ease, cursorBlink 0.7s infinite;
+}
+
+/* Cursor blink */
+@keyframes cursorBlink {
+    0% { border-color: transparent; }
+    50% { border-color: #ff7bbf; }
+    100% { border-color: transparent; }
+}
+
+/* ---------------- CARD ---------------- */
+.card {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(12px);
+    padding: 35px 40px;
+    width: 480px;
+    max-width: 90%;
+    margin: auto;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    animation: fadeIn 1.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 14px 30px;
+    background: #d9b3ff;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: 0.3s;
+    min-width: 120px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    background: #c49bff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Bounce for YES */
+.bounce:hover {
+    animation: bounce 0.4s ease;
+}
+
+@keyframes bounce {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* ---------------- NO BUTTON ---------------- */
+.no {
+    background: #ffa4a4;
+}
+
+.no:hover {
+    background: #ff7878;
+}
+
+#noBtn {
+    position: relative;
+    left: 0;
+    top: 0;
+    transition: 0.25s ease;
+    z-index: 5;
+}
+
+/* ---------------- FLOATING HEARTS ---------------- */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/8g6E3mB.png');
+    background-size: cover;
+    opacity: 0.15;
+    z-index: -1;
+    animation: floatHearts 12s infinite linear;
+}
+
+@keyframes floatHearts {
+    from { background-position: 0 0; }
+    to   { background-position: 0 -500px; }
+}
+
+/* ---------------- HEART CURSOR ---------------- */
+.cursor-heart {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background-image: url("https://i.imgur.com/P7zG8yJ.png");
+    background-size: cover;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ---------------- GENERAL ANIMATION ---------------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- RESPONSIVE FIX (IMPORTANT!) ---------------- */
+/* FIXES your PC issue + iPhone/iPad issue */
+@media (max-width: 900px) {
+
+    .center {
+        margin-top: 80px;
+    }
+
+    .typing {
+        font-size: 28px;
+        white-space: normal;     /* FIX for long text pushing heart */
+        border-right: none;      /* Removes cursor for mobile */
+        padding-right: 0;
+    }
+
+    .card {
+        width: 88%;
+        padding: 25px 20px;
+    }
+
+    .btn {
+        font-size: 16px;
+        padding: 12px 20px;
+        min-width: 90px;
+    }
+
+    .buttons {
+        gap: 15px;
+    }
+}
